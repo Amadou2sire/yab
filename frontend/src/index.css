@@ -1,0 +1,58 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;700;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply font-sans bg-secondary overflow-x-hidden;
+  }
+  
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #f1f1f1;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #0056b3;
+    border-radius: 5px;
+  }
+}
+
+@layer components {
+  .btn-shine {
+    @apply relative overflow-hidden;
+  }
+  .btn-shine::after {
+    content: '';
+    @apply absolute top-[-50%] left-[-50%] w-[200%] h-[200%] bg-gradient-to-r from-transparent via-white/30 to-transparent opacity-0 transition-all duration-700 -rotate-[-30deg] -translate-x-full;
+  }
+  .btn-shine:hover::after {
+    @apply opacity-100 translate-x-full;
+    animation: shine 0.8s ease-in-out;
+  }
+}
+
+@keyframes shine {
+  0% { transform: translateX(-100%) rotate(30deg); opacity: 0; }
+  50% { opacity: 1; }
+  100% { transform: translateX(100%) rotate(30deg); opacity: 0; }
+}
+
+@layer utilities {
+  .splash-particle {
+    @apply absolute rounded-full pointer-events-none bg-[radial-gradient(circle,rgba(255,255,255,0.8)_0%,transparent_70%)];
+  }
+}
+
+/* Hide scrollbar on .custom-scrollbar while keeping scroll */
+.custom-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.custom-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

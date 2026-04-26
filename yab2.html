@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saveur d'Asie - Restaurant & Cuisine</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --primary-red: #8B0000;
+            --deep-red: #5C0011;
+            --accent-orange: #D97706;
+            --cream: #F5E6D3;
+            --light-cream: #FFF8F0;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+        }
+        
+        .font-display {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        /* Hero floating animation */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+        
+        @keyframes float-reverse {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(15px) rotate(-5deg); }
+        }
+        
+        @keyframes float-slow {
+            0%, 100% { transform: translateY(0px) translateX(0px); }
+            33% { transform: translateY(-15px) translateX(10px); }
+            66% { transform: translateY(10px) translateX(-5px); }
+        }
+        
+        .float-1 { animation: float 6s ease-in-out infinite; }
+        .float-2 { animation: float-reverse 7s ease-in-out infinite; }
+        .float-3 { animation: float-slow 8s ease-in-out infinite; }
+        .float-4 { animation: float 5s ease-in-out infinite 1s; }
+        
+        /* Steam effect */
+        @keyframes steam {
+            0% { transform: translateY(0) scale(1); opacity: 0.6; }
+            100% { transform: translateY(-60px) scale(1.5); opacity: 0; }
+        }
+        
+        .steam-particle {
+            position: absolute;
+            background: radial-gradient(circle, rgba(255,255,255,0.4) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: steam 3s ease-out infinite;
+        }
+        
+        /* Wave separator */
+        .wave-separator {
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100%;
+            overflow: hidden;
+            line-height: 0;
+        }
+        
+        .wave-separator svg {
+            position: relative;
+            display: block;
+            width: calc(100% + 1.3px);
+            height: 120px;
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--cream);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-red);
+            border-radius: 5px;
+        }
+        
+        /* Image hover zoom */
+        .img-zoom {
+            transition: transform 0.5s ease;
+        }
+        .img-zoom:hover {
+            transform: scale(1.05);
+        }
+        
+        /* Button shine effect */
+        .btn-shine {
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-shine::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(to right, transparent, rgba(255,255,255,0.3), transparent);
+            transform: rotate(30deg);
+            transition: all 0.6s;
+            opacity: 0;
+        }
+        .btn-shine:hover::after {
+            animation: shine 0.8s ease-in-out;
+        }
+        @keyframes shine {
+            0% { transform: translateX(-100%) rotate(30deg); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translateX(100%) rotate(30deg); opacity: 0; }
+        }
+        
+        /* Text reveal on scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Parallax bowl */
+        .parallax-bowl {
+            transition: transform 0.1s ease-out;
+        }
+    </style>
+</head>
+<body class="bg-[#F5E6D3]">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center space-x-2">
+                    <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center">
+                        <i data-lucide="utensils" class="w-6 h-6 text-[#8B0000]"></i>
+                    </div>
+                    <span class="text-white font-display font-bold text-xl tracking-wide">SAVEUR D'ASIE</span>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#" class="text-white/90 hover:text-white text-sm font-medium transition-colors">Accueil</a>
+                    <a href="#menu" class="text-white/90 hover:text-white text-sm font-medium transition-colors">Menu</a>
+                    <a href="#about" class="text-white/90 hover:text-white text-sm font-medium transition-colors">À Propos</a>
+                    <a href="#galerie" class="text-white/90 hover:text-white text-sm font-medium transition-colors">Galerie</a>
+                    <a href="#contact" class="text-white/90 hover:text-white text-sm font-medium transition-colors">Contact</a>
+                    <button class="bg-[#D97706] text-white px-6 py-2 rounded-full text-sm font-semibold hover:bg-[#B45309] transition-all transform hover:scale-105 btn-shine">
+                        Commander
+                    </button>
+                </div>
+                
+                <button class="md:hidden text-white" id="mobile-menu-btn">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div class="md:hidden hidden bg-[#5C0011]/95 backdrop-blur-md" id="mobile-menu">
+            <div class="px-4 pt-2 pb-6 space-y-2">
+                <a href="#" class="block text-white py-2 hover:bg-white/10 rounded px-3">Accueil</a>
+                <a href="#menu" class="block text-white py-2 hover:bg-white/10 rounded px-3">Menu</a>
+                <a href="#about" class="block text-white py-2 hover:bg-white/10 rounded px-3">À Propos</a>
+                <a href="#galerie" class="block text-white py-2 hover:bg-white/10 rounded px-3">Galerie</a>
+                <a href="#contact" class="block text-white py-2 hover:bg-white/10 rounded px-3">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen bg-gradient-to-b from-[#8B0000] via-[#6B0000] to-[#5C0011] overflow-hidden flex items-center">
+        <!-- Background Pattern -->
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute top-20 left-10 w-64 h-64 bg-white rounded-full blur-3xl"></div>
+            <div class="absolute bottom-20 right-10 w-96 h-96 bg-orange-500 rounded-full blur-3xl"></div>
+        </div>
+        
+        <!-- Floating Ingredients -->
+        <div class="absolute inset-0 pointer-events-none">
+            <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=100&h=100&fit=crop" class="absolute top-32 left-[15%] w-16 h-16 object-cover rounded-full shadow-lg float-1 opacity-80" alt="ingredient">
+            <img src="https://images.unsplash.com/photo-1604579278540-b0c1b4f0c3fe?w=100&h=100&fit=crop" class="absolute top-48 right-[20%] w-20 h-20 object-cover rounded-full shadow-lg float-2 opacity-80" alt="ingredient">
+            <img src="https://images.unsplash.com/photo-1597362925123-77861d3fbac7?w=100&h=100&fit=crop" class="absolute bottom-40 left-[25%] w-14 h-14 object-cover rounded-full shadow-lg float-3 opacity-80" alt="ingredient">
+            <img src="https://images.unsplash.com/photo-1582515073490-39981397c445?w=100&h=100&fit=crop" class="absolute top-24 right-[35%] w-12 h-12 object-cover rounded-full shadow-lg float-4 opacity-80" alt="ingredient">
+            <img src="https://images.unsplash.com/photo-1615485290382-441e4d049cb5?w=100&h=100&fit=crop" class="absolute bottom-60 right-[15%] w-16 h-16 object-cover rounded-full shadow-lg float-1 opacity-80" alt="ingredient" style="animation-delay: 2s;">
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10 pt-20">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <!-- Text Content -->
+                <div class="text-center lg:text-left reveal active">
+                    <h1 class="font-display text-5xl md:text-7xl lg:text-8xl font-black text-white leading-tight mb-6">
+                        DÉCOUVREZ<br>
+                        <span class="text-[#FCD34D]">L'AUTHENTIQUE</span><br>
+                        SAVEUR D'ASIE
+                    </h1>
+                    <p class="text-white/80 text-lg md:text-xl mb-8 max-w-lg mx-auto lg:mx-0 font-light">
+                        Une expérience culinaire unique où tradition et modernité se rencontrent dans chaque bol de nouilles fraîches.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                        <button class="bg-[#D97706] text-white px-8 py-4 rounded-full text-lg font-semibold hover:bg-[#B45309] transition-all transform hover:scale-105 shadow-xl btn-shine">
+                            Réserver une table
+                        </button>
+                        <button class="border-2 border-white/30 text-white px-8 py-4 rounded-full text-lg font-semibold hover:bg-white/10 transition-all backdrop-blur-sm">
+                            Voir le menu
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Hero Image -->
+                <div class="relative flex justify-center items-center">
+                    <div class="relative w-full max-w-lg parallax-bowl" id="hero-bowl">
+                        <!-- Steam particles -->
+                        <div class="steam-particle w-8 h-8 top-0 left-1/2 -translate-x-1/2" style="animation-delay: 0s;"></div>
+                        <div class="steam-particle w-6 h-6 top-4 left-1/3" style="animation-delay: 1s;"></div>
+                        <div class="steam-particle w-10 h-10 top-2 right-1/3" style="animation-delay: 2s;"></div>
+                        
+                        <!-- Main Bowl Image -->
+                        <div class="relative rounded-full overflow-hidden shadow-2xl border-4 border-white/20">
+                            <img src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=800&h=800&fit=crop" 
+                                 alt="Bol de nouilles asiatiques" 
+                                 class="w-full h-auto object-cover transform hover:scale-110 transition-transform duration-700">
+                        </div>
+                        
+                        <!-- Chopsticks -->
+                        <div class="absolute -top-8 -right-8 w-48 h-auto transform rotate-45 drop-shadow-2xl float-2">
+                            <img src="https://images.unsplash.com/photo-1611143669185-af224c5e3252?w=300&h=200&fit=crop" 
+                                 alt="Baguettes" 
+                                 class="w-full h-auto rounded-lg opacity-90">
+                        </div>
+                        
+                        <!-- Floating ingredients around bowl -->
+                        <div class="absolute -bottom-6 -left-6 bg-white/10 backdrop-blur-md rounded-2xl p-3 float-1">
+                            <span class="text-white text-sm font-semibold">🌶️ Épicé</span>
+                        </div>
+                        <div class="absolute top-10 -right-4 bg-white/10 backdrop-blur-md rounded-2xl p-3 float-3">
+                            <span class="text-white text-sm font-semibold">⭐ 4.9/5</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Wave Separator -->
+        <div class="wave-separator">
+            <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" fill="#F5E6D3"></path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="galerie" class="py-20 bg-[#F5E6D3] relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="reveal">
+                    <div class="inline-flex items-center gap-2 bg-[#8B0000]/10 text-[#8B0000] px-4 py-2 rounded-full text-sm font-semibold mb-6">
+                        <i data-lucide="flame" class="w-4 h-4"></i>
+                        Nos Spécialités
+                    </div>
+                    <h2 class="font-display text-4xl md:text-5xl font-bold text-[#5C0011] mb-6 leading-tight">
+                        DES SAVEURS<br>UNIQUES &<br>AUTHENTIQUES
+                    </h2>
+                    <p class="text-gray-700 text-lg mb-8 leading-relaxed">
+                        Chaque plat est préparé avec des ingrédients frais sélectionnés avec soin. Nos recettes traditionnelles transmises de génération en génération vous transportent au cœur de l'Asie.
+                    </p>
+                    <div class="flex items-center gap-4">
+                        <div class="flex -space-x-3">
+                            <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=100&h=100&fit=crop" class="w-12 h-12 rounded-full border-3 border-[#F5E6D3] object-cover" alt="plat">
+                            <img src="https://images.unsplash.com/photo-1563379926898-05f4575a45d8?w=100&h=100&fit=crop" class="w-12 h-12 rounded-full border-3 border-[#F5E6D3] object-cover" alt="plat">
+                            <img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=100&h=100&fit=crop" class="w-12 h-12 rounded-full border-3 border-[#F5E6D3] object-cover" alt="plat">
+                        </div>
+                        <div>
+                            <p class="text-[#5C0011] font-bold">+50 plats</p>
+                            <p class="text-gray-600 text-sm">dans notre carte</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-3 gap-4 reveal">
+                    <div class="space-y-4 mt-8">
+                        <div class="rounded-2xl overflow-hidden shadow-xl transform hover:-translate-y-2 transition-all duration-300">
+                            <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&h=500&fit=crop" alt="Plat asiatique" class="w-full h-48 object-cover img-zoom">
+                        </div>
+                        <div class="rounded-2xl overflow-hidden shadow-xl transform hover:-translate-y-2 transition-all duration-300">
+                            <img src="https://images.unsplash.com/photo-1552611052-33e04de081de?w=400&h=300&fit=crop" alt="Plat asiatique" class="w-full h-32 object-cover img-zoom">
+                        </div>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="rounded-2xl overflow-hidden shadow-xl transform hover:-translate-y-2 transition-all duration-300">
+                            <img src="https://images.unsplash.com/photo-1585032226651-759b368d7246?w=400&h=300&fit=crop" alt="Plat asiatique" class="w-full h-32 object-cover img-zoom">
+                        </div>
+                        <div class="rounded-2xl overflow-hidden shadow-xl transform hover:-translate-y-2 transition-all duration-300">
+                            <img src="https://images.unsplash.com/photo-1563379926898-05f4575a45d8?w=400&h=500&fit=crop" alt="Plat asiatique" class="w-full h-48 object-cover img-zoom">
+                        </div>
+                    </div>
+                    <div class="space-y-4 mt-12">
+                        <div class="rounded-2xl overflow-hidden shadow-xl transform hover:-translate-y-2 transition-all duration-300">
+                            <img src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=400&h=400&fit=crop" alt="Plat asiatique" class="w-full h-40 object-cover img-zoom">
+                        </div>
+                        <div class="rounded-2xl overflow-hidden shadow-xl transform hover:-translate-y-2 transition-all duration-300">
+                            <img src="https://images.unsplash.com/photo-1596797038530-2c107229654b?w=400&h=400&fit=crop" alt="Plat asiatique" class="w-full h-40 object-cover img-zoom">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="about" class="py-20 bg-[#FFF8F0] relative">
+        <div class="absolute top-0 left-0 w-full h-full opacity-5 pointer-events-none">
+            <img src="https://images.unsplash.com/photo-1553621042-f6e147245754?w=200&h=200&fit=crop" class="absolute top-20 left-10 w-32 h-32 object-contain" alt="pattern">
+        </div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div class="order-2 md:order-1 relative reveal">
+                    <div class="absolute -inset-4 bg-[#8B0000]/5 rounded-3xl transform rotate-3"></div>
+                    <div class="relative rounded-3xl overflow-hidden shadow-2xl">
+                        <img src="https://images.unsplash.com/photo-1553621042-f6e147245754?w=800&h=600&fit=crop" alt="Chef préparant des nouilles" class="w-full h-auto object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
+                        <div class="absolute bottom-6 left-6 text-white">
+                            <p class="text-sm font-semibold mb-1">Depuis 1985</p>
+                            <p class="text-2xl font-display font-bold">Tradition & Passion</p>
+                        </div>
+                    </div>
+                    <!-- Decorative elements -->
+                    <div class="absolute -bottom-6 -right-6 w-24 h-24 bg-[#D97706] rounded-full flex items-center justify-center shadow-xl float-1">
+                        <i data-lucide="award" class="w-10 h-10 text-white"></i>
+                    </div>
+                </div>
+                
+                <div class="order-1 md:order-2 reveal">
+                    <div class="space-y-8">
+                        <div class="flex gap-6">
+                            <div class="flex-shrink-0 w-16 h-16 bg-[#8B0000] rounded-2xl flex items-center justify-center shadow-lg">
+                                <i data-lucide="chef-hat" class="w-8 h-8 text-white"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-display text-2xl font-bold text-[#5C0011] mb-2">Chefs Experts</h3>
+                                <p class="text-gray-600 leading-relaxed">Nos chefs sont formés aux techniques traditionnelles asiatiques pour vous offrir une expérience authentique à chaque bouchée.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex gap-6">
+                            <div class="flex-shrink-0 w-16 h-16 bg-[#D97706] rounded-2xl flex items-center justify-center shadow-lg">
+                                <i data-lucide="leaf" class="w-8 h-8 text-white"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-display text-2xl font-bold text-[#5C0011] mb-2">Ingrédients Frais</h3>
+                                <p class="text-gray-600 leading-relaxed">Nous sélectionnons chaque jour les meilleurs produits locaux et importés pour garantir fraîcheur et qualité.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex gap-6">
+                            <div class="flex-shrink-0 w-16 h-16 bg-[#8B0000] rounded-2xl flex items-center justify-center shadow-lg">
+                                <i data-lucide="heart" class="w-8 h-8 text-white"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-display text-2xl font-bold text-[#5C0011] mb-2">Fait avec Amour</h3>
+                                <p class="text-gray-600 leading-relaxed">Chaque plat est préparé avec passion et attention aux détails, comme le faisaient nos grands-parents.</p>
+                            </div>
+                        </div>
+                        
+                        <button class="mt-4 bg-[#8B0000] text-white px-8 py-4 rounded-full font-semibold hover:bg-[#5C0011] transition-all transform hover:scale-105 shadow-lg btn-shine flex items-center gap-2">
+                            En savoir plus
+                            <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section id="menu" class="relative py-24 bg-gradient-to-b from-[#5C0011] to-[#3D000C] overflow-hidden">
+        <!-- Floating ingredients background -->
+        <div class="absolute inset-0 pointer-events-none opacity-20">
+            <img src="https://images.unsplash.com/photo-1604579278540-b0c1b4f0c3fe?w=150&h=150&fit=crop" class="absolute top-20 left-[10%] w-24 h-24 object-cover rounded-full float-1" alt="">
+            <img src="https://images.unsplash.com/photo-1597362925123-77861d3fbac7?w=150&h=150&fit=crop" class="absolute bottom-20 right-[15%] w-20 h-20 object-cover rounded-full float-2" alt="">
+            <img src="https://images.unsplash.com/photo-1615485290382-441e4d049cb5?w=150&h=150&fit=crop" class="absolute top-1/2 left-[5%] w-16 h-16 object-cover rounded-full float-3" alt="">
+        </div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="reveal">
+                    <h2 class="font-display text-4xl md:text-6xl font-bold text-white mb-6 leading-tight">
+                        PRÊT À<br>
+                        <span class="text-[#FCD34D]">DÉGUSTER ?</span>
+                    </h2>
+                    <p class="text-white/80 text-lg mb-8 max-w-md">
+                        Commandez en ligne ou réservez votre table dès maintenant pour une expérience culinaire inoubliable.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <button class="bg-[#D97706] text-white px-8 py-4 rounded-full text-lg font-semibold hover:bg-[#B45309] transition-all transform hover:scale-105 shadow-xl btn-shine flex items-center justify-center gap-2">
+                            <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                            Commander maintenant
+                        </button>
+                        <button class="border-2 border-white/30 text-white px-8 py-4 rounded-full text-lg font-semibold hover:bg-white/10 transition-all flex items-center justify-center gap-2">
+                            <i data-lucide="phone" class="w-5 h-5"></i>
+                            01 23 45 67 89
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="relative flex justify-center reveal">
+                    <div class="relative w-full max-w-md">
+                        <div class="absolute -inset-4 bg-white/5 rounded-full blur-2xl"></div>
+                        <img src="https://images.unsplash.com/photo-1591814468924-caf88d1232e1?w=600&h=600&fit=crop" 
+                             alt="Bol de ramen délicieux" 
+                             class="relative w-full h-auto rounded-full shadow-2xl border-4 border-white/10 transform hover:rotate-3 transition-transform duration-500">
+                        
+                        <!-- Price tag -->
+                        <div class="absolute -top-4 -right-4 bg-[#D97706] text-white rounded-full w-24 h-24 flex flex-col items-center justify-center shadow-xl float-1">
+                            <span class="text-xs font-semibold">À partir de</span>
+                            <span class="text-2xl font-bold">12€</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#2D0006] text-white py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-12">
+                <div class="col-span-2">
+                    <div class="flex items-center space-x-2 mb-6">
+                        <div class="w-10 h-10 bg-[#8B0000] rounded-full flex items-center justify-center">
+                            <i data-lucide="utensils" class="w-6 h-6 text-white"></i>
+                        </div>
+                        <span class="font-display font-bold text-2xl">SAVEUR D'ASIE</span>
+                    </div>
+                    <p class="text-white/60 mb-6 max-w-sm">
+                        L'authenticité de la cuisine asiatique à votre portée. Des saveurs uniques, des ingrédients frais, une expérience inoubliable.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-[#D97706] transition-colors">
+                            <i data-lucide="facebook" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-[#D97706] transition-colors">
+                            <i data-lucide="instagram" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-[#D97706] transition-colors">
+                            <i data-lucide="twitter" class="w-5 h-5"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-display font-bold text-lg mb-6">Liens rapides</h4>
+                    <ul class="space-y-3 text-white/60">
+                        <li><a href="#" class="hover:text-[#D97706] transition-colors">Accueil</a></li>
+                        <li><a href="#menu" class="hover:text-[#D97706] transition-colors">Notre Menu</a></li>
+                        <li><a href="#about" class="hover:text-[#D97706] transition-colors">À Propos</a></li>
+                        <li><a href="#contact" class="hover:text-[#D97706] transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-display font-bold text-lg mb-6">Contact</h4>
+                    <ul class="space-y-3 text-white/60">
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-[#D97706]"></i>
+                            123 Rue de la Paix, Paris
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="phone" class="w-4 h-4 text-[#D97706]"></i>
+                            01 23 45 67 89
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="mail" class="w-4 h-4 text-[#D97706]"></i>
+                            contact@saveurdasie.fr
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="clock" class="w-4 h-4 text-[#D97706]"></i>
+                            Lun-Dim: 11h - 23h
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-white/10 mt-12 pt-8 text-center text-white/40 text-sm">
+                <p> 2024 Saveur d'Asie. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+        
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-[#5C0011]/95', 'backdrop-blur-md', 'shadow-lg');
+            } else {
+                navbar.classList.remove('bg-[#5C0011]/95', 'backdrop-blur-md', 'shadow-lg');
+            }
+        });
+        
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Scroll reveal animation
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+        
+        revealElements.forEach(el => revealObserver.observe(el));
+        
+        // Parallax effect for hero bowl
+        const heroBowl = document.getElementById('hero-bowl');
+        document.addEventListener('mousemove', (e) => {
+            const x = (window.innerWidth / 2 - e.pageX) / 50;
+            const y = (window.innerHeight / 2 - e.pageY) / 50;
+            heroBowl.style.transform = `translate(${x}px, ${y}px)`;
+        });
+        
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    mobileMenu.classList.add('hidden');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
